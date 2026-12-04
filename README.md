@@ -22,7 +22,7 @@ The first public version should include:
 - React
 - TypeScript
 - Tailwind CSS
-- Vercel
+- Cloudflare Workers (static assets)
 
 ## Local Workflow
 
@@ -49,8 +49,10 @@ npm run check:routes
 
 ## Deployment
 
-Deploy with Vercel.
+Deploy to Cloudflare Workers as a static export.
 
-- Production branch: `main`
-- Build command: `npm run build`
-- Initial version should not require environment variables.
+- Production URL: https://portfolio.pixellogic.app
+- Worker name: `portfolio-web` (`wrangler.jsonc`, custom domain route)
+- Deploy command: `npm run deploy` (`next build` then `wrangler deploy`)
+- The site is built with `output: 'export'`, so pages must stay static.
+- No environment variables are required.

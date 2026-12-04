@@ -8,12 +8,12 @@ This repository is the public portfolio web project for job applications.
 - Treat every committed file as publicly visible by default.
 - Do not commit secrets, private company details, internal URLs, private issue or PR numbers, customer names, unpublished operating data, or confidential source snippets.
 - If a detail is useful for portfolio storytelling but not safe to publish, rewrite it into an anonymized product-engineering summary before committing.
-- Vercel production deploys should be safe to share in resumes, job applications, GitHub profile links, and hiring platforms.
+- Cloudflare production deploys should be safe to share in resumes, job applications, GitHub profile links, and hiring platforms.
 
 ## Product Direction
 
 - Theme: Product Console Portfolio / Engineering Ledger.
-- Deployment target: Vercel.
+- Deployment target: Cloudflare Workers (static assets from `next build` with `output: 'export'`), served at https://portfolio.pixellogic.app.
 - Framework: Next.js, React, TypeScript, Tailwind CSS.
 - Primary goal: show product engineering evidence through case studies, engineering changelog, and AI workflow.
 
@@ -41,7 +41,10 @@ npm run build
 npm run check:public-safety
 npm run check:routes
 npm run precommit:verify
+npm run deploy
 ```
+
+`npm run deploy` builds the static export into `out/`, writes `out/_headers` from `lib/security-headers.json`, and publishes the `portfolio-web` Worker with `wrangler deploy` (see `wrangler.jsonc`). Every page must stay statically exportable: no server-only request APIs such as `searchParams` in a page, `cookies()`, or `headers()`.
 
 ## Git
 

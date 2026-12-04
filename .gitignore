@@ -2,7 +2,7 @@ node_modules
 .next
 next-env.d.ts
 out
-.vercel
+.wrangler
 .env
 .env.local
 .env.*.local

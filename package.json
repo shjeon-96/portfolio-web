@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "preview": "wrangler dev",
+    "deploy": "next build && node scripts/write-headers.mjs && wrangler deploy",
     "lint": "eslint",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -33,7 +34,8 @@
     "postcss": "8.5.15",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.9",
+    "wrangler": "^4.171.0"
   },
   "overrides": {
     "postcss": "8.5.15"
