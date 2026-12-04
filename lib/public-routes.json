@@ -13,7 +13,7 @@
       "ko": ["복잡한 제품 상태와 배포 산출물을 맞추는 프론트엔드 개발자", "정적인 소개 대신 동작하는 제품 상태"],
       "en": ["Product front-end for complex state and deployable output", "A live product-state surface"]
     },
-    "lastModified": "2026-06-27",
+    "lastModified": "2026-12-04",
     "changeFrequency": "monthly",
     "priority": 1
   },
@@ -31,7 +31,7 @@
       "ko": ["제품 화면, 맡은 범위, 검증 근거"],
       "en": ["Product surfaces, ownership, and verification evidence"]
     },
-    "lastModified": "2026-06-27",
+    "lastModified": "2026-12-04",
     "changeFrequency": "monthly",
     "priority": 0.9
   },
@@ -49,7 +49,7 @@
       "ko": ["월별 제품 엔지니어링 기록"],
       "en": ["Monthly product engineering notes"]
     },
-    "lastModified": "2026-06-27",
+    "lastModified": "2026-12-04",
     "changeFrequency": "monthly",
     "priority": 0.8
   },
@@ -67,7 +67,7 @@
       "ko": ["요청을 검증 가능한 변경으로 마무리하는 AI 개발 흐름"],
       "en": ["An AI workflow for closing requests with verified changes"]
     },
-    "lastModified": "2026-06-27",
+    "lastModified": "2026-12-04",
     "changeFrequency": "monthly",
     "priority": 0.7
   },
@@ -85,7 +85,7 @@
       "ko": ["기술 스택은 실제로 쓴 제품 경험과 함께 보여줍니다"],
       "en": ["Technology stack with product context"]
     },
-    "lastModified": "2026-06-27",
+    "lastModified": "2026-12-04",
     "changeFrequency": "monthly",
     "priority": 0.7
   },
@@ -121,7 +121,7 @@
       "ko": ["공개 이력서", "제품 프론트엔드 개발자"],
       "en": ["Public Resume", "Product Front-End Engineer"]
     },
-    "lastModified": "2026-06-27",
+    "lastModified": "2026-12-04",
     "changeFrequency": "monthly",
     "priority": 0.8
   }

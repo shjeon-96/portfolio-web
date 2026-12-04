@@ -44,7 +44,7 @@ const modeCopy: Record<Locale, Record<ModeKey, ModeCopy>> = {
       description: '화면 구현이 릴리즈 설정, 배포 경로, 제출 준비와 분리되지 않게 묶습니다.',
       label: '릴리즈',
       title: '릴리즈 경계와 검증 루프',
-      tokens: ['Runtime', 'Smoke', 'EAS', 'Vercel'],
+      tokens: ['Runtime', 'Smoke', 'EAS', 'Cloudflare'],
     },
   },
   en: {
@@ -70,7 +70,7 @@ const modeCopy: Record<Locale, Record<ModeKey, ModeCopy>> = {
       description: 'Screen delivery stays connected to release configuration, deployment paths, and submission readiness.',
       label: 'Release',
       title: 'Release boundary and verification loop',
-      tokens: ['Runtime', 'Smoke', 'EAS', 'Vercel'],
+      tokens: ['Runtime', 'Smoke', 'EAS', 'Cloudflare'],
     },
   },
 };

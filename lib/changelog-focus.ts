@@ -70,6 +70,36 @@ export const changelogFocusRules: Record<ChangelogFocusKey, ChangelogFocusRule> 
       ko: ['모바일 릴리즈', '네이티브 제품', '스토어 검토'],
     },
   },
+  'design-system': {
+    categories: ['design-system'],
+    description: {
+      en: 'Filtered to entries about shared component contracts, distribution, lint rules, and upgrade paths.',
+      ko: '공용 컴포넌트 계약, 배포 경로, 린트 규칙, 올리는 방법을 다룬 항목만 모았습니다.',
+    },
+    label: {
+      en: 'Design System Evidence',
+      ko: '디자인 시스템 근거',
+    },
+    tags: {
+      en: ['distribution', 'lint rules', 'server/client boundary', 'accessibility'],
+      ko: ['배포 경로', '린트 규칙', '서버·클라이언트 경계', '접근성'],
+    },
+  },
+  'game-systems': {
+    categories: ['game-runtime'],
+    description: {
+      en: 'Filtered to entries about game rules, level tooling, release loops, and the metrics behind each fix.',
+      ko: '게임 규칙, 판 도구, 출시 루프, 수정의 근거가 된 지표를 다룬 항목만 모았습니다.',
+    },
+    label: {
+      en: 'Game Runtime Evidence',
+      ko: '게임 런타임 근거',
+    },
+    tags: {
+      en: ['rules core', 'level tooling', 'release loop', 'metrics'],
+      ko: ['규칙 코어', '판 도구', '출시 루프', '지표'],
+    },
+  },
 };
 
 export function getChangelogFocusHref(locale: Locale, focus: ChangelogFocusKey) {

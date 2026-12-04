@@ -22,7 +22,8 @@ export type ChangelogEntry = {
     | 'pos-system'
     | 'realtime-backend'
     | 'catalog-site'
-    | 'portfolio-system';
+    | 'portfolio-system'
+    | 'design-system';
   problem: string;
   approach: string[];
   result: string;
@@ -47,7 +48,7 @@ export type SkillContext = {
   evidenceLabel: string;
 };
 
-export type ChangelogFocusKey = 'editor' | 'ops' | 'mobile-release';
+export type ChangelogFocusKey = 'editor' | 'ops' | 'mobile-release' | 'design-system' | 'game-systems';
 
 export type ImplementationEvidenceLink =
   | {
@@ -122,6 +123,33 @@ export const projectHighlights: ProjectHighlight[] = [
     featured: true,
   },
   {
+    title: 'Design system and web starter',
+    label: 'Shared UI platform',
+    summary: 'A React and React Native component and token system with a packaged distribution path, a Next 16 web starter, and lint rules that ship with the package.',
+    stack: [
+      'React',
+      'React Native',
+      'TypeScript',
+      'Next.js',
+      'ESLint'
+    ],
+    status: 'Maintained across several apps',
+    featured: true
+  },
+  {
+    title: 'Tax office automation platform',
+    label: 'Rust workers and operator console',
+    summary: 'Anonymized automation for a tax office: job workers that collect and file against external portals, notifications that cannot double-send, and a console that explains every failure.',
+    stack: [
+      'Rust',
+      'Next.js',
+      'Supabase',
+      'PostgreSQL'
+    ],
+    status: 'Built from failure scenarios; delivery details stay private',
+    featured: true
+  },
+  {
     title: 'codex-lsp-bridge',
     label: 'Open-source agent tooling',
     summary:
@@ -185,6 +213,18 @@ export const projectHighlights: ProjectHighlight[] = [
     status: 'Interactive systems and runtime verification',
   },
   {
+    title: 'Jellyverse',
+    label: 'Godot puzzle game',
+    summary: 'An Android puzzle game with a Rust rules core, a Rust level generator and validator for 1,000 levels, a one-step release script, and iOS builds distributed through TestFlight.',
+    stack: [
+      'Godot',
+      'Rust',
+      'GDScript',
+      'Android'
+    ],
+    status: 'Android release in production'
+  },
+  {
     title: 'AI review operations system',
     label: 'AI-assisted admin workflow',
     summary:
@@ -227,6 +267,158 @@ export const projectHighlights: ProjectHighlight[] = [
 ];
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    title: 'Design system web starter and consumer verification',
+    date: '2026-12-04',
+    featured: true,
+    category: 'design-system',
+    problem: 'A shared React and React Native design system only helps if a new app can install it and build on it on day one. Registry publishing, server and client boundaries, and first-paint theming each broke that path in a different way.',
+    approach: [
+      'Replaced registry publishing with one packed tarball that each app vendors into its repository, with a single script that packs, swaps the old tarball, and reinstalls.',
+      'Added a web starter command that scaffolds a Next 16 app, plus a server-safe entry point for helpers so server components no longer fail on client-only modules.',
+      'Added a theme boot script so system-dark users do not see a white flash before hydration.'
+    ],
+    result: 'Each release is checked by installing the packed tarball into a freshly generated app and running its lint and production build, so the distribution path itself is under test.',
+    stack: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'React Native',
+      'Tailwind CSS'
+    ]
+  },
+  {
+    title: 'Design system rules enforced by lint and ratchets',
+    date: '2026-12-01',
+    category: 'design-system',
+    problem: 'Review comments about size names, spacing, and the wrong component choice kept repeating across apps, and written guidance did not stop them.',
+    approach: [
+      'Turned repeated review findings into lint rules shipped with the package, such as legacy size names and a CSS reset that overrode border tokens, so every consuming app gets the same check.',
+      'Capped existing violations with ratchet limits that can only go down. Breaking changes name a one-line search command to find affected code, and old prop names stay as deprecated aliases until the next major version.',
+      'Added accessibility and keyboard tests with axe for ten representative workbench components.'
+    ],
+    result: 'Design rules moved from prose to checks, and a breaking change tells each app exactly what to search for.',
+    stack: [
+      'TypeScript',
+      'ESLint',
+      'Vitest',
+      'axe-core'
+    ]
+  },
+  {
+    title: 'Idempotent filing workers designed from failure scenarios',
+    date: '2026-12-03',
+    featured: true,
+    category: 'ops-platform',
+    problem: 'Back-office automation against external portals fails in ways a happy-path demo never shows: successful responses with empty bodies, expired sessions, workers that die mid-job, and duplicate notifications after a retry.',
+    approach: [
+      'Wrote the failure scenarios before the code (empty response, session loss, crash and rerun, sleeping host, same-name output, already-processed state) and tracked each as handled, partial, or unverified in one scenario document.',
+      'Built the worker on a Postgres job queue with row locking, priorities, expiring leases, and a reaper, so interrupted jobs return to the queue.',
+      'Made state-changing jobs read the current state first and apply only the difference. Jobs that send messages remove their own retries before sending, so a rerun cannot send twice.',
+      'Detected portal congestion from recent empty responses and deferred bulk collection so jobs started by staff keep moving.'
+    ],
+    result: 'Failures surface on screen and in run logs with a reason and a next action instead of a silent retry, and reruns converge to the same state.',
+    stack: [
+      'Rust',
+      'Next.js',
+      'Supabase',
+      'PostgreSQL',
+      'pgTAP'
+    ]
+  },
+  {
+    title: 'Read-back reconciliation for payroll sync',
+    date: '2026-12-03',
+    category: 'ops-platform',
+    problem: 'Entering payroll data into accounting software is only trustworthy if what was entered can be shown equal to what the software stored, including after corrections and reversals.',
+    approach: [
+      'After each write, read the stored values back and compare them with what was submitted. A mismatch fails the job instead of passing silently.',
+      'Treated an empty list from the source as a failure rather than a reason to delete existing records, and stopped when run totals and per-person totals disagreed.',
+      'Made reversal reconcile instead of delete: a shared run keeps the other people, and recomputing after a change is skipped when totals are unchanged.'
+    ],
+    result: 'Operators see the received table, the stored values, and the difference before filing, and a re-sync after a correction does not leave stale totals behind.',
+    stack: [
+      'Rust',
+      'TypeScript',
+      'Next.js',
+      'PostgreSQL'
+    ]
+  },
+  {
+    title: 'Edge-only ledger lookup service',
+    date: '2026-12-01',
+    category: 'ops-platform',
+    problem: 'Accounting staff had to pick an account first and then search counterparties. They needed the reverse lookup, as a small service with no servers to maintain.',
+    approach: [
+      'Moved a self-hosted container stack to Cloudflare Workers, D1, and Browser Rendering after confirming the upstream service answered normally from the edge, then deleted the old stack so one deployment remains.',
+      'Wrote the core service in Rust on Workers with a one-minute cron. Kept a single TypeScript Worker only for browser-driven login, because Browser Rendering is controlled from JavaScript.',
+      'Stored credentials encrypted, took passwords with a public key so only the worker can decrypt them, and closed the login browser at a hard deadline.'
+    ],
+    result: 'Staff search by counterparty and see balances by account and the entries behind them. A read that failed is shown as unknown, never as a confirmed empty state.',
+    stack: [
+      'Rust',
+      'Cloudflare Workers',
+      'D1',
+      'TypeScript',
+      'React'
+    ]
+  },
+  {
+    title: 'Rust rules core for a puzzle game',
+    date: '2026-11-16',
+    category: 'game-runtime',
+    problem: 'Puzzle rules lived in the engine scripting layer and again in a separate generator script, so a rule change could leave level data, the validator, and the runtime disagreeing.',
+    approach: [
+      'Moved board state, rules, and movement calculations into a Rust core that the game engine reaches through a thin native extension.',
+      'Ran the old script implementation and the Rust one side by side in a parity test before removing the old copy.',
+      'Deleted the Python duplicate of the rules and rewrote the 1,000-level generator and validation tooling in Rust, so one rule model remains.'
+    ],
+    result: 'Rules, generator, and validator share one implementation. Level data also shrank from 96 MB to 6.2 MB after boards were stored as compact cell strings.',
+    stack: [
+      'Rust',
+      'Godot',
+      'GDScript',
+      'GDExtension'
+    ]
+  },
+  {
+    title: 'Release script and first-session funnel for an Android game',
+    date: '2026-11-18',
+    category: 'game-runtime',
+    problem: 'A small game that ships several builds in a week needs repeatable release steps and evidence about where new players leave. Without both, each fix is a guess.',
+    approach: [
+      'Chained version bump, build, and upload into one release script, so each build number maps to one traceable run.',
+      'Added an explicit level-quit event, counted first-level completion against players who went on to start the next level, and used that funnel to fix the first-level hint and the entry flow.',
+      'Sent players who had not cleared the first level straight into it on launch.'
+    ],
+    result: 'The Android build moved from 1.0.1 to 1.0.19 over two weeks of November, with each release tied to a funnel observation.',
+    stack: [
+      'Godot',
+      'Android',
+      'iOS',
+      'GA4',
+      'Play Console'
+    ]
+  },
+  {
+    title: 'Release and metrics dashboard with all-or-nothing sync',
+    date: '2026-11-17',
+    category: 'game-runtime',
+    problem: 'Release state, the review backlog, and retention numbers lived in separate consoles, so weekly decisions leaned on memory, and a half-updated number was worse than an old one.',
+    approach: [
+      'Built a small React dashboard from plain data files, with a check step that validates the data model and a few known cases before every build.',
+      'Synced store tracks, crash-free rate, unanswered reviews, and analytics daily. Files are written only after every source succeeds, and a metric that is not ready yet keeps its previous value instead of being overwritten with an empty one.',
+      'Excluded test devices from user counts and left review replies to a person.'
+    ],
+    result: 'One page shows release state, funnel metrics, and the review backlog from the same synced data.',
+    stack: [
+      'React',
+      'Vite',
+      'Node.js',
+      'Play Console API',
+      'GA4'
+    ]
+  },
   {
     title: 'Tax operations migration path',
     date: '2025-11-30',
@@ -1170,6 +1362,96 @@ export const implementationEvidence: ImplementationEvidence[] = [
     },
     visualKind: 'web',
   },
+  {
+    title: 'Design system as a verified product',
+    label: 'Shared UI platform',
+    summary: 'A React and React Native design system used by several apps, where a new app must be able to install it, build on it, and upgrade it without guessing.',
+    surface: 'Shared components and tokens, a packaged tarball distribution, a Next 16 web starter, lint rules, and a changelog that names each migration step.',
+    role: 'Kept the package contract in one place: component API, distribution path, lint rules, and upgrade notes.',
+    frontendSignals: [
+      'Component API design',
+      'Server and client boundaries',
+      'Lint rules and ratchets',
+      'Accessibility tests'
+    ],
+    verification: [
+      'Install-and-build check on a generated app',
+      'Lint and ratchet runs',
+      'axe accessibility tests'
+    ],
+    outcome: 'This adds a platform signal: the front-end work includes the contract other apps build on, not only the screens.',
+    link: {
+      type: 'changelog-focus',
+      focus: 'design-system',
+      label: 'Review design-system evidence'
+    },
+    artifact: {
+      description: 'Filtered public changelog entries for design-system distribution, lint rules, and upgrade paths.',
+      href: `${getRoutePath('changelog', 'en')}?focus=design-system`,
+      label: 'Design-system evidence changelog'
+    },
+    visualKind: 'web'
+  },
+  {
+    title: 'Idempotent back-office automation',
+    label: 'Rust workers and operator console',
+    summary: 'Automation that collects, files, and notifies on behalf of a tax office, where a retry must not double-send and a failure must be explained to the operator.',
+    surface: 'A Rust job worker, a Next.js operator console, a Postgres queue, and notification flows, with one scenario document as the source of failure cases.',
+    role: 'Designed the failure scenarios first, then the queue, the read-before-write jobs, and the console states that explain each failure and the next action.',
+    frontendSignals: [
+      'Operator console states',
+      'Run history and failure reasons',
+      'Confirmation before sending',
+      'Loading, empty, and error states in tables'
+    ],
+    verification: [
+      'Rust unit tests that need no live portal',
+      'Database tests for queue and permissions (pgTAP)',
+      'Scenario document tracking handled, partial, and unverified cases'
+    ],
+    outcome: 'The strongest operations signal: dense console UI backed by workers that converge to the same state when rerun.',
+    link: {
+      type: 'changelog-focus',
+      focus: 'ops',
+      label: 'Review operations evidence'
+    },
+    artifact: {
+      description: 'Filtered public changelog entries for operations-console, workflow-state, migration, and realtime work.',
+      href: `${getRoutePath('changelog', 'en')}?focus=ops`,
+      label: 'Operations evidence changelog'
+    },
+    visualKind: 'ops'
+  },
+  {
+    title: 'Rust rules core and release loop for a puzzle game',
+    label: 'Game runtime and release',
+    summary: 'An Android puzzle game where board rules, level generation, release steps, and player-funnel numbers all had to stay consistent.',
+    surface: 'A Rust rules core behind a thin engine extension, a Rust level generator and validator, one release script, and a metrics dashboard.',
+    role: 'Moved the rules into one implementation, then connected release builds to the funnel numbers used to choose the next fix.',
+    frontendSignals: [
+      'Single rule model',
+      'Thin engine bindings',
+      'Funnel-driven UI fixes',
+      'Release automation'
+    ],
+    verification: [
+      'Old and new implementations run side by side',
+      'Data validation before each dashboard build',
+      'One recorded release run per build number'
+    ],
+    outcome: 'This shows product ownership past the screen: rules, tooling, store releases, and measurement as one loop.',
+    link: {
+      type: 'changelog-focus',
+      focus: 'game-systems',
+      label: 'Review game runtime evidence'
+    },
+    artifact: {
+      description: 'Filtered public changelog entries for game rules, level tooling, release loops, and the metrics behind each fix.',
+      href: `${getRoutePath('changelog', 'en')}?focus=game-systems`,
+      label: 'Game runtime evidence changelog'
+    },
+    visualKind: 'mobile'
+  },
 ];
 
 export const hiringFit: HiringFit = {
@@ -1235,15 +1517,15 @@ export const skills: SkillContext[] = [
   },
   {
     group: 'Operations and backend understanding',
-    tools: ['NestJS', 'FastAPI', 'Spring API', 'MySQL', 'Oracle'],
-    context: 'Admin workflows, API contracts, permission-sensitive screens, and data structures behind product interfaces.',
+    tools: ['Rust', 'PostgreSQL', 'NestJS', 'FastAPI', 'Spring API', 'MySQL', 'Oracle'],
+    context: 'Job-queue workers, admin workflows, API contracts, permission-sensitive screens, and data structures behind product interfaces.',
     evidenceHref: getRoutePath('changelog', 'en'),
     evidenceLabel: 'Review operations notes',
   },
   {
     group: 'Release and deployment',
-    tools: ['Docker', 'GitHub Actions', 'Firebase', 'Vercel', 'EAS'],
-    context: 'Environment separation, repeatable deploy paths, Vercel delivery, mobile store readiness, and production checks.',
+    tools: ['Docker', 'GitHub Actions', 'Firebase', 'Cloudflare Workers', 'Vercel', 'EAS'],
+    context: 'Environment separation, repeatable deploy paths, Cloudflare Workers and Vercel delivery, mobile store readiness, and production checks.',
     evidenceHref: getRoutePath('changelog', 'en'),
     evidenceLabel: 'Review release evidence',
   },
@@ -1290,7 +1572,7 @@ export const aiWorkflowSteps = [
   {
     title: 'Ship and record',
     description: 'Several sessions end with commit, push, deployment, issue closure, or a public-safe changelog entry.',
-    tools: ['git commit', 'git push', 'Vercel', 'changelog'],
+    tools: ['git commit', 'git push', 'Cloudflare', 'changelog'],
     artifact: 'A traceable finish: commit hash, deployment result, verification note, or monthly engineering record.',
   },
 ];

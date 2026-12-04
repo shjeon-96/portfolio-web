@@ -38,6 +38,43 @@ const proofPointTranslations = {
 } satisfies TranslationMap<string>;
 
 const projectHighlightTranslations = {
+  "Design system and web starter": {
+    "title": "디자인 시스템과 웹 시작 틀",
+    "label": "공용 UI 플랫폼",
+    "summary": "React와 React Native 컴포넌트·토큰 시스템입니다. 묶음 파일 배포 경로, Next 16 웹 시작 틀, 패키지와 함께 나가는 린트 규칙을 갖췄습니다.",
+    "stack": [
+      "React",
+      "React Native",
+      "TypeScript",
+      "Next.js",
+      "ESLint"
+    ],
+    "status": "여러 앱에서 쓰며 직접 관리"
+  },
+  "Tax office automation platform": {
+    "title": "세무 사무소 업무 자동화 플랫폼",
+    "label": "Rust 워커와 운영 콘솔",
+    "summary": "세무 사무소를 위한 업무 자동화를 익명화해 정리했습니다. 외부 포털에서 자료를 모으고 신고하는 작업 워커, 두 번 나갈 수 없는 알림, 모든 실패의 이유를 알려 주는 콘솔입니다.",
+    "stack": [
+      "Rust",
+      "Next.js",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "status": "실패 시나리오에서 출발한 설계, 납품 세부 내용은 비공개"
+  },
+  "Jellyverse": {
+    "title": "Jellyverse",
+    "label": "Godot 퍼즐 게임",
+    "summary": "Rust 규칙 코어, 1,000판용 Rust 판 생성기와 검증기, 한 번에 이어지는 출시 스크립트를 갖춘 Android 퍼즐 게임입니다. iOS 빌드는 TestFlight로 배포했습니다.",
+    "stack": [
+      "Godot",
+      "Rust",
+      "GDScript",
+      "Android"
+    ],
+    "status": "Android 정식 출시"
+  },
   "No-code web builder editor": {
     "title": "노코드 웹 빌더 에디터",
     "label": "비주얼 빌더 제품 시스템",
@@ -218,6 +255,78 @@ const projectHighlightTranslations = {
 } satisfies TranslationMap<ProjectHighlightTranslation>;
 
 const implementationEvidenceTranslations = {
+  "Design system as a verified product": {
+    "title": "검증되는 제품으로서의 디자인 시스템",
+    "label": "공용 UI 플랫폼",
+    "summary": "여러 앱이 쓰는 React·React Native 디자인 시스템입니다. 새 앱이 추측 없이 설치하고, 쌓고, 올릴 수 있어야 합니다.",
+    "surface": "공용 컴포넌트와 토큰, 묶음 파일 배포, Next 16 웹 시작 틀, 린트 규칙, 이동 단계를 적은 변경 기록.",
+    "role": "컴포넌트 API, 배포 경로, 린트 규칙, 올리는 방법 안내까지 패키지 계약을 한 곳에서 맡았습니다.",
+    "frontendSignals": [
+      "컴포넌트 API 설계",
+      "서버·클라이언트 경계",
+      "린트 규칙과 래칫",
+      "접근성 테스트"
+    ],
+    "verification": [
+      "생성한 앱에 설치하고 빌드하는 검사",
+      "린트와 래칫 실행",
+      "axe 접근성 테스트"
+    ],
+    "outcome": "플랫폼 신호를 더하는 사례입니다. 화면뿐 아니라 다른 앱이 의지하는 계약까지 프론트엔드 작업에 포함됩니다.",
+    "artifact": {
+      "label": "디자인 시스템 근거 체인지로그",
+      "description": "디자인 시스템 배포, 린트 규칙, 올리는 방법 항목만 필터링한 공개 체인지로그입니다."
+    },
+    "linkLabel": "디자인 시스템 근거 보기"
+  },
+  "Idempotent back-office automation": {
+    "title": "재실행해도 같은 결과가 나는 업무 자동화",
+    "label": "Rust 워커와 운영 콘솔",
+    "summary": "세무 사무소를 대신해 자료를 모으고, 신고하고, 알리는 자동화입니다. 재시도해도 두 번 나가면 안 되고, 실패는 운영자에게 설명돼야 합니다.",
+    "surface": "Rust 작업 워커, Next.js 운영 콘솔, Postgres 작업 큐, 알림 흐름. 실패 사례의 원본은 시나리오 문서 하나입니다.",
+    "role": "실패 시나리오를 먼저 정하고, 그다음 작업 큐, 쓰기 전에 읽는 작업, 각 실패와 다음 행동을 설명하는 콘솔 상태를 설계했습니다.",
+    "frontendSignals": [
+      "운영 콘솔 상태",
+      "실행 기록과 실패 이유",
+      "보내기 전 확인",
+      "표의 읽는 중·빈 상태·오류"
+    ],
+    "verification": [
+      "실제 포털 없이 도는 Rust 단위 테스트",
+      "작업 큐와 권한의 데이터베이스 테스트(pgTAP)",
+      "처리함·일부·미확인을 추적하는 시나리오 문서"
+    ],
+    "outcome": "가장 강한 운영 신호입니다. 촘촘한 콘솔 UI를, 다시 실행해도 같은 상태로 수렴하는 워커가 받칩니다.",
+    "artifact": {
+      "label": "운영 근거 체인지로그",
+      "description": "운영 콘솔, 업무 상태, 마이그레이션, 실시간 운영 항목만 필터링한 공개 체인지로그입니다."
+    },
+    "linkLabel": "운영 근거 보기"
+  },
+  "Rust rules core and release loop for a puzzle game": {
+    "title": "퍼즐 게임의 Rust 규칙 코어와 출시 루프",
+    "label": "게임 런타임과 출시",
+    "summary": "판 규칙, 판 생성, 출시 절차, 플레이어 퍼널 숫자가 모두 일관돼야 했던 Android 퍼즐 게임입니다.",
+    "surface": "얇은 엔진 확장 뒤의 Rust 규칙 코어, Rust 판 생성기와 검증기, 출시 스크립트 하나, 지표 대시보드.",
+    "role": "규칙을 구현 하나로 옮기고, 출시 빌드를 다음 수정을 고르는 퍼널 숫자와 이었습니다.",
+    "frontendSignals": [
+      "규칙 모델 하나",
+      "얇은 엔진 바인딩",
+      "퍼널 기반 UI 수정",
+      "출시 자동화"
+    ],
+    "verification": [
+      "옛 구현과 새 구현을 나란히 실행",
+      "대시보드 빌드 전 데이터 검증",
+      "빌드 번호마다 기록되는 출시 실행 하나"
+    ],
+    "outcome": "화면 너머의 제품 책임을 보여 줍니다. 규칙, 도구, 스토어 출시, 측정이 하나의 루프입니다.",
+    "artifact": {
+      "label": "게임 런타임 근거 체인지로그",
+      "description": "게임 규칙, 판 도구, 출시 루프, 수정의 근거가 된 지표 항목만 필터링한 공개 체인지로그입니다."
+    },
+    "linkLabel": "게임 런타임 근거 보기"
+  },
   "Editor state and output parity": {
     "title": "에디터 상태와 결과물 일관성",
     "label": "비주얼 빌더 프론트엔드",
@@ -341,6 +450,140 @@ const implementationEvidenceTranslations = {
 } satisfies TranslationMap<ImplementationEvidenceTranslation>;
 
 const changelogEntryTranslations = {
+  "Design system web starter and consumer verification": {
+    "title": "디자인 시스템 웹 시작 틀과 소비 앱 검증",
+    "problem": "공용 React·React Native 디자인 시스템은 새 앱이 첫날부터 설치하고 쌓아 갈 수 있어야 쓸모가 있습니다. 레지스트리 게시, 서버·클라이언트 경계, 첫 화면 테마가 각각 다른 방식으로 이 경로를 막았습니다.",
+    "approach": [
+      "레지스트리 게시를 없애고, 각 앱이 저장소에 담아 쓰는 묶음 파일 하나로 바꿨습니다. 스크립트 하나가 묶고, 옛 파일을 바꾸고, 다시 설치합니다.",
+      "Next 16 앱을 만들어 주는 웹 시작 명령과, 서버 컴포넌트가 클라이언트 전용 모듈 때문에 실패하지 않도록 서버에서 안전한 헬퍼 진입점을 더했습니다.",
+      "하이드레이션 전에 시스템 다크 사용자가 흰 화면을 보지 않도록 테마 부트 스크립트를 더했습니다."
+    ],
+    "result": "배포마다 묶음 파일을 새로 만든 앱에 설치하고 린트와 운영 빌드까지 돌려, 배포 경로 자체를 검증합니다.",
+    "stack": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "React Native",
+      "Tailwind CSS"
+    ]
+  },
+  "Design system rules enforced by lint and ratchets": {
+    "title": "린트와 래칫으로 막는 디자인 시스템 규칙",
+    "problem": "크기 이름, 간격, 잘못 고른 컴포넌트에 대한 리뷰 지적이 앱마다 반복됐고, 문서로 적어 둔 안내만으로는 막히지 않았습니다.",
+    "approach": [
+      "반복된 리뷰 지적을 패키지와 함께 나가는 린트 규칙으로 바꿨습니다. 옛 크기 이름이나 테두리 토큰을 덮는 CSS 초기화 같은 것을 막아, 쓰는 앱마다 같은 검사를 받습니다.",
+      "기존 위반은 늘어나지 않고 줄기만 하는 래칫 상한으로 묶었습니다. 깨지는 변경에는 영향받는 코드를 찾는 한 줄 검색 명령을 적고, 옛 속성 이름은 다음 메이저 버전까지 deprecated 별칭으로 남깁니다.",
+      "대표 작업대 컴포넌트 10개에 axe 접근성 검사와 키보드 동작 테스트를 더했습니다."
+    ],
+    "result": "디자인 규칙이 글에서 검사로 옮겨졌고, 깨지는 변경은 각 앱이 무엇을 검색해야 하는지 알려 줍니다.",
+    "stack": [
+      "TypeScript",
+      "ESLint",
+      "Vitest",
+      "axe-core"
+    ]
+  },
+  "Idempotent filing workers designed from failure scenarios": {
+    "title": "실패 시나리오에서 출발한 재실행 안전 신고 워커",
+    "problem": "외부 포털을 상대로 한 업무 자동화는 잘 되는 경우만 보여 주는 시연에는 안 나오는 방식으로 실패합니다. 성공인데 본문이 빈 응답, 만료된 세션, 작업 도중 죽는 워커, 재시도 뒤 중복 알림이 그렇습니다.",
+    "approach": [
+      "코드보다 먼저 실패 시나리오(빈 응답, 세션 끊김, 중간에 죽고 다시 실행, 잠든 PC, 같은 이름의 결과물, 이미 처리된 상태)를 쓰고, 시나리오 문서 하나에 처리함·일부·미확인으로 추적했습니다.",
+      "행 잠금, 우선순위, 만료되는 임대, 정리 작업을 갖춘 Postgres 작업 큐 위에 워커를 만들어 중단된 작업이 큐로 돌아오게 했습니다.",
+      "상태를 바꾸는 작업은 현재 상태를 먼저 읽고 차이만 적용하게 했습니다. 메시지를 보내는 작업은 보내기 전에 남은 재시도를 없애 다시 실행해도 두 번 나가지 않습니다.",
+      "최근 빈 응답 비율로 포털 혼잡을 감지해, 혼잡하면 일괄 수집을 미루고 직원이 시작한 작업을 먼저 처리합니다."
+    ],
+    "result": "실패는 조용한 재시도 대신 이유와 다음 행동이 화면과 실행 기록에 남고, 다시 실행해도 같은 상태로 수렴합니다.",
+    "stack": [
+      "Rust",
+      "Next.js",
+      "Supabase",
+      "PostgreSQL",
+      "pgTAP"
+    ]
+  },
+  "Read-back reconciliation for payroll sync": {
+    "title": "급여 동기화의 다시 읽어 대조하기",
+    "problem": "회계 프로그램에 급여를 넣는 일은, 넣은 값이 프로그램에 저장된 값과 같다는 것을 보일 수 있어야 믿을 수 있습니다. 정정과 되돌리기 뒤에도 마찬가지입니다.",
+    "approach": [
+      "쓸 때마다 저장된 값을 다시 읽어 낸 값과 비교합니다. 다르면 조용히 통과시키지 않고 작업을 실패로 남깁니다.",
+      "원본이 빈 목록을 주면 기존 기록을 지우는 근거가 아니라 실패로 다루고, 회차 합계와 사람별 합계가 다르면 멈추게 했습니다.",
+      "되돌리기는 지우는 대신 맞추도록 했습니다. 여러 사람이 든 회차는 다른 사람을 남기고, 변경 뒤 다시 집계는 합계가 같으면 건너뜁니다."
+    ],
+    "result": "직원은 신고 전에 받은 표, 저장된 값, 차이를 함께 보고, 정정 뒤 다시 동기화해도 낡은 합계가 남지 않습니다.",
+    "stack": [
+      "Rust",
+      "TypeScript",
+      "Next.js",
+      "PostgreSQL"
+    ]
+  },
+  "Edge-only ledger lookup service": {
+    "title": "엣지에서만 도는 원장 조회 서비스",
+    "problem": "회계 담당자는 계정과목을 먼저 고르고 거래처를 다시 검색해야 했습니다. 반대 방향 조회가 필요했고, 관리할 서버가 없는 작은 서비스여야 했습니다.",
+    "approach": [
+      "엣지에서도 외부 서비스가 정상 응답하는 것을 확인한 뒤, 자체 서버 컨테이너 구성을 Cloudflare Workers·D1·Browser Rendering으로 옮기고 옛 구성은 지워 배포를 하나만 남겼습니다.",
+      "핵심 서비스는 Workers 위 Rust와 1분 크론으로 썼습니다. Browser Rendering이 JavaScript로만 조종되므로, 브라우저로 로그인하는 부분만 TypeScript Worker 하나로 남겼습니다.",
+      "인증 정보는 암호화해 저장하고, 비밀번호는 공개키로 받아 워커만 풀 수 있게 했으며, 로그인 브라우저는 정해진 시간이 지나면 닫습니다."
+    ],
+    "result": "거래처로 검색하면 계정과목별 잔액과 그 근거 전표가 보입니다. 읽기에 실패한 곳은 확정된 빈 상태가 아니라 알 수 없음으로 보입니다.",
+    "stack": [
+      "Rust",
+      "Cloudflare Workers",
+      "D1",
+      "TypeScript",
+      "React"
+    ]
+  },
+  "Rust rules core for a puzzle game": {
+    "title": "퍼즐 게임의 Rust 규칙 코어",
+    "problem": "퍼즐 규칙이 엔진 스크립트 층과 별도 생성기 스크립트에 따로 있어, 규칙을 바꾸면 판 데이터, 검증기, 런타임이 서로 다른 말을 할 수 있었습니다.",
+    "approach": [
+      "판 상태, 규칙, 이동 계산을 Rust 코어로 옮기고, 게임 엔진은 얇은 네이티브 확장으로 부릅니다.",
+      "옛 스크립트 구현과 Rust 구현을 나란히 돌리는 대조 시험을 거친 뒤 옛 사본을 지웠습니다.",
+      "규칙의 Python 복제본을 지우고 1,000판 생성기와 검증 도구도 Rust로 다시 써서 규칙 모델을 하나만 남겼습니다."
+    ],
+    "result": "규칙, 생성기, 검증기가 구현 하나를 씁니다. 판을 칸 문자열로 줄여 판 데이터도 96MB에서 6.2MB로 줄었습니다.",
+    "stack": [
+      "Rust",
+      "Godot",
+      "GDScript",
+      "GDExtension"
+    ]
+  },
+  "Release script and first-session funnel for an Android game": {
+    "title": "Android 게임의 출시 스크립트와 첫 세션 퍼널",
+    "problem": "일주일에 빌드를 여러 번 내는 작은 게임은 반복 가능한 출시 절차와 신규 플레이어가 어디서 나가는지에 대한 근거가 모두 필요합니다. 둘 중 하나라도 없으면 고치는 일이 추측이 됩니다.",
+    "approach": [
+      "버전 올리기, 빌드, 업로드를 출시 스크립트 하나로 이어, 빌드 번호마다 추적할 수 있는 실행이 하나씩 대응하게 했습니다.",
+      "판 도중 나간 순간을 이벤트로 남기고, 첫 판 완료는 다음 판을 시작한 플레이어 기준으로 세어 그 퍼널로 첫 판 안내와 진입 흐름을 고쳤습니다.",
+      "첫 판을 깨지 못한 플레이어는 앱을 켜자마자 첫 판으로 들어가게 했습니다."
+    ],
+    "result": "11월 두 주 동안 Android 빌드가 1.0.1에서 1.0.19까지 올라갔고, 출시마다 퍼널 관찰과 연결됐습니다.",
+    "stack": [
+      "Godot",
+      "Android",
+      "iOS",
+      "GA4",
+      "Play Console"
+    ]
+  },
+  "Release and metrics dashboard with all-or-nothing sync": {
+    "title": "전부 성공해야 쓰는 출시·지표 대시보드 동기화",
+    "problem": "출시 상태, 답하지 않은 리뷰, 재방문 숫자가 서로 다른 콘솔에 흩어져 있어 주간 결정이 기억에 기댔고, 반쯤 갱신된 숫자는 오래된 숫자보다 나빴습니다.",
+    "approach": [
+      "데이터 파일만으로 작은 React 대시보드를 만들고, 빌드 전마다 데이터 모델과 알려진 몇 가지 경우를 검사하는 단계를 두었습니다.",
+      "스토어 트랙, 비정상 종료 없는 비율, 답하지 않은 리뷰, 분석 숫자를 매일 동기화합니다. 모든 출처가 성공한 뒤에만 파일을 쓰고, 아직 준비되지 않은 지표는 빈 값으로 덮지 않고 이전 값을 지킵니다.",
+      "테스트 기기는 사용자 수에서 빼고, 리뷰 답글은 사람이 달도록 남겼습니다."
+    ],
+    "result": "한 화면에서 출시 상태, 퍼널 지표, 답할 리뷰를 같은 동기화 데이터로 봅니다.",
+    "stack": [
+      "React",
+      "Vite",
+      "Node.js",
+      "Play Console API",
+      "GA4"
+    ]
+  },
   "Tax operations migration path": {
     "title": "세무 운영 플랫폼 마이그레이션 경로",
     "problem": "운영 중인 업무 플랫폼에서 세무 신청, 매입·매출 대시보드, 가맹점 심사, 알림, 프레임워크 마이그레이션을 서비스 중단 없이 다뤄야 했습니다.",
@@ -1320,13 +1563,15 @@ const skillTranslations = {
   "Operations and backend understanding": {
     "group": "운영/백엔드 이해",
     "tools": [
+      "Rust",
+      "PostgreSQL",
       "NestJS",
       "FastAPI",
       "Spring API",
       "MySQL",
       "Oracle"
     ],
-    "context": "관리자 업무 흐름, API 규칙, 권한이 중요한 화면, 제품 UI 뒤의 데이터 구조를 이해하는 데 사용했습니다.",
+    "context": "작업 큐 워커, 관리자 업무 흐름, API 규칙, 권한이 중요한 화면, 제품 UI 뒤의 데이터 구조를 이해하는 데 사용했습니다.",
     "evidenceLabel": "운영 기록 보기"
   },
   "Release and deployment": {
@@ -1335,10 +1580,11 @@ const skillTranslations = {
       "Docker",
       "GitHub Actions",
       "Firebase",
+      "Cloudflare Workers",
       "Vercel",
       "EAS"
     ],
-    "context": "환경 분리, 반복 가능한 배포, Vercel 전달, 모바일 스토어 준비, 운영 배포 검증 흐름에 사용했습니다.",
+    "context": "환경 분리, 반복 가능한 배포, Cloudflare Workers와 Vercel 전달, 모바일 스토어 준비, 운영 배포 검증 흐름에 사용했습니다.",
     "evidenceLabel": "릴리즈 기록 보기"
   },
   "AI workflow": {
@@ -1419,7 +1665,7 @@ const workflowStepTranslations = {
     "tools": [
       "git commit",
       "git push",
-      "Vercel",
+      "Cloudflare",
       "변경 기록"
     ],
     "artifact": "커밋 해시, 배포 결과, 검증 노트, 월별 엔지니어링 기록처럼 추적 가능한 완료 상태."
